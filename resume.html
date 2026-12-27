@@ -3,44 +3,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Sharman Rafiq Resume</title>
-  <!-- Source of the PDF resume. After changing js/profile.js: open this page, print, and "Save as PDF"
-       over assets/docs/Sharman-Rafiq-Resume.pdf. -->
-  <style>
-    @font-face { font-family: "Schibsted Grotesk"; src: url("assets/fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; }
-    @page { size: A4; margin: 9mm 15mm; }
-    body { font: 10pt/1.3 "Schibsted Grotesk", Arial, sans-serif; color: #10150E; max-width: 180mm; margin: 0 auto; padding: 10px; }
-    @media print { body { padding: 0; } }
-    h1 { font-size: 24pt; line-height: 1.1; margin: 0; } .role { font-size: 12.5pt; color: #235616; margin: 1pt 0 3pt; } #r-links a { margin-right: 16pt; }
-    h2 { font-size: 12.5pt; color: #235616; margin: 6pt 0 2pt; padding-bottom: 1pt; border-bottom: 1.5pt solid #6FAF0A; }
-    h3 { font-size: 10.5pt; margin: 3pt 0 0; display: flex; justify-content: space-between; gap: 12pt; } .when { font-weight: 400; text-align: right; } p { margin: 0 0 1pt; } ul { margin: 0; padding-left: 13pt; } a { color: inherit; } .note { margin-top: 7pt; font-size: 9.5pt; }
-  </style>
+  <title>Resume | Sharman Rafiq</title>
+  <meta name="description" content="One-page resume of Sharman Rafiq, with a PDF to download.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <h1 id="r-name"></h1><p class="role" id="r-role"></p><p id="r-links"></p>
-  <h2>Summary</h2><p id="r-summary"></p>
-  <h2>Education</h2><div id="r-education"></div>
-  <h2>Experience</h2><div id="r-experience"></div>
-  <h2>Projects</h2><div id="r-projects"></div>
-  <h2>Skills</h2><div id="r-skills"></div>
-  <h2>Certificates</h2><p id="r-certificates"></p>
-  <h2>Languages</h2><p id="r-languages"></p>
-  <p class="note">AI assistance was used in the portfolio and its projects. Details are in each case study.</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <noscript><p class="noscript">This site needs JavaScript for its menu, projects and form. You can still open the <a href="assets/docs/Sharman-Rafiq-Resume.pdf">resume (PDF)</a>.</p></noscript>
+
+  <main id="main">
+    <section id="resume" aria-labelledby="resume-title">
+      <div class="wrap resume">
+        <a class="sheet" href="assets/docs/Sharman-Rafiq-Resume.pdf"><img src="assets/img/resume.webp" alt="Open the one-page resume of Sharman Rafiq" width="900" height="1273" loading="lazy"></a>
+        <div>
+          <h1 id="resume-title">Resume</h1>
+          <p class="lead" id="resume-summary"></p>
+          <dl class="facts" id="resume-facts"></dl>
+          <p class="actions"><a class="button" href="assets/docs/Sharman-Rafiq-Resume.pdf" download>Download resume (PDF)</a></p>
+          <div class="socials" id="resume-links"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
   <script src="js/profile.js"></script>
   <script src="js/data.js"></script>
-  <script>
-    const P = window.PROFILE, S = window.SITE, $ = (id) => document.getElementById(id);
-    const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const entry = (title, right, sub, points = []) => `<h3><span>${esc(title)}</span><span class="when">${esc(right)}</span></h3>${sub ? `<p>${esc(sub)}</p>` : ""}${points.length ? `<ul>${points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}`;
-    $("r-name").textContent = P.name; $("r-role").textContent = P.headline; $("r-summary").textContent = P.summary;
-    $("r-links").innerHTML = [["mailto:" + P.email, P.email], [P.linkedin, P.linkedin.replace(/^https:\/\/(www\.)?/, "")], [P.github, P.github.replace("https://", "")]].map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join("");
-    $("r-education").innerHTML = entry(P.degree, P.studyPeriod, `${P.university}, ${P.semester}`) + `<p>Courses: ${esc(P.courses.join(", "))}</p>`;
-    $("r-experience").innerHTML = P.experience.map((j) => entry(`${j.role}, ${j.company}`, j.when || j.length, "", j.points)).join("");
-    $("r-projects").innerHTML = S.projects.map((p) => entry(p.title + (p.status === "Completed" ? "" : " (in progress)"), p.tools.join(", "), p.summary)).join("");
-    $("r-skills").innerHTML = S.skills.map((g) => `<p><strong>${esc(g.group)}:</strong> ${esc(g.items.map((i) => i.name + (i.level === "foundation" ? " (foundation)" : "")).join(", "))}</p>`).join("");
-    $("r-certificates").innerHTML = P.certificates.filter((c) => !c.letter).map((c) => esc(`${c.title}, ${c.by}${c.when ? ", " + c.when : ""}`)).join("<br>");
-    $("r-languages").textContent = P.languages.join(", ");
-  </script>
+  <script src="js/common.js"></script>
+  <script src="js/resume.js"></script>
 </body>
 </html>

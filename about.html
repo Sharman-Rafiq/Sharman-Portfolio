@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Sharman Rafiq</title>
+  <meta name="description" content="About Sharman Rafiq: background, degree, courses and certificates.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <noscript><p class="noscript">This site needs JavaScript for its menu, projects and form. You can still open the <a href="assets/docs/Sharman-Rafiq-Resume.pdf">resume (PDF)</a>.</p></noscript>
+
+  <main id="main">
+    <section id="about" aria-labelledby="about-title">
+      <div class="wrap about">
+        <figure class="about-photo"><img src="assets/img/sharman.jpg" alt="Sharman Rafiq standing beside a tree in a park" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h1 id="about-title">About me</h1>
+          <p class="big">I am a final-year Computer Science student at UMT, building a career in data science.</p>
+          <p>I enjoy the full path from raw data to a result people can use: cleaning it, exploring it, building a model and explaining what it means. What draws me to this work is that an answer can be tested, not just argued about. My projects include a brain tumour classifier, a university event platform and a price analysis of Seattle Airbnb homes. During my degree I spent a year as a Junior Data Analyst at Innoware Labs and completed internships at FlyRank and TechBuzz. I am now looking for a data science role where I can work on real problems and keep learning.</p>
+          <dl class="facts" id="facts"></dl>
+        </div>
+        <div class="trio">
+          <div><h2>Curious</h2><p>I ask why a number looks wrong before I fix it. <a href="case-study.html?id=seattle-airbnb#challenges">See an example</a></p></div>
+          <div><h2>Careful</h2><p>I test each rule by trying to break it. <a href="case-study.html?id=uni-event#testing">See the tests</a></p></div>
+          <div><h2>Clear</h2><p>I state each result and its limits in plain words. <a href="case-study.html?id=tumor-detection#results">See an example</a></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <div class="wrap">
+        <h2 id="education-title">Education</h2>
+        <div class="degree">
+          <div id="degree"></div>
+          <div><h3>Courses for data science</h3><ul id="courses"></ul></div>
+        </div>
+        <h3 class="sub">Certificates</h3>
+        <div id="certificates"></div>
+        <p class="after">I also learn by building projects on public data. My notes are in the <a href="journal.html">learning journal</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/profile.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

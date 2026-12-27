@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Sharman Rafiq</title>
+  <meta name="description" content="Send a message to Sharman Rafiq by form or email.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <noscript><p class="noscript">This site needs JavaScript for its menu, projects and form. You can still open the <a href="assets/docs/Sharman-Rafiq-Resume.pdf">resume (PDF)</a>.</p></noscript>
+
+  <main id="main">
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="wrap split">
+        <div><h1 id="contact-title">Contact</h1>
+          <p>Open to data science roles, internships and feedback on my projects.</p>
+          <div id="contact-links"></div></div>
+        <form id="contact-form" novalidate>
+          <p class="form-note" id="form-note"></p>
+          <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required aria-describedby="c-name-error"><p class="error" id="c-name-error"></p></div>
+          <div class="field"><label for="c-email">Your email address</label><input id="c-email" name="email" type="email" autocomplete="email" required aria-describedby="c-email-error"><p class="error" id="c-email-error"></p></div>
+          <div class="field"><label for="c-subject">Subject</label><input id="c-subject" name="subject" required aria-describedby="c-subject-error"><p class="error" id="c-subject-error"></p></div>
+          <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="6" required aria-describedby="c-message-error"></textarea><p class="error" id="c-message-error"></p></div>
+          <button class="button" type="submit" id="send">Prepare message</button>
+          <div id="form-feedback" role="status"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/profile.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

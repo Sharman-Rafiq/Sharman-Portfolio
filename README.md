@@ -10,7 +10,7 @@ Double-click `index.html`. For the same behaviour as a live site, run `python -m
 
 1. Change your details in `js/profile.js`: contact links, summary, experience, certificates, languages and courses.
 2. To change the front photo, replace `assets/img/sharman-cutout.webp` (transparent background). The About photo is `assets/img/sharman.jpg`.
-3. Open `resume.html`, print it, choose "Save as PDF", turn off "Headers and footers", and save over `assets/docs/Sharman-Rafiq-Resume.pdf`. The resume uses the same details, so both stay consistent.
+3. Open `resume-print.html`, print it, choose "Save as PDF", turn off "Headers and footers", and save over `assets/docs/Sharman-Rafiq-Resume.pdf`. The resume uses the same details, so both stay consistent.
 
 ## Publish on GitHub Pages
 
@@ -22,13 +22,19 @@ Double-click `index.html`. For the same behaviour as a live site, run `python -m
 
 | Path | What it holds |
 | --- | --- |
-| `index.html` | Home page with all sections |
+| `index.html` | Home |
+| `about.html` | About me, education and certificates |
+| `experience.html`, `skills.html` | Work, and skills with their level |
+| `projects.html` | Projects with filter and videos |
+| `career.html` | Career path and roadmap |
+| `resume.html` | Resume page. `resume-print.html` is the source of the PDF |
+| `journal.html`, `contact.html` | Learning journal, contact form |
 | `case-study.html` | One page that shows any project, chosen by `?id=` |
 | `404.html` | Not-found page used by GitHub Pages |
 | `js/profile.js` | Personal details |
 | `js/data.js` | Skills, projects, roadmap, journal |
-| `js/common.js` | Menu, footer, back to top |
-| `js/home.js` | Filters, roadmap, journal, contact form |
+| `js/common.js` | Menu, footer, back to top, shared helpers |
+| `js/home.js`, `js/about.js` and so on | One script for each page, with the same name |
 | `js/case-study.js` | Case study page |
 | `evidence/` | Code, data and charts for the three projects |
 | `evidence/*/dashboard.html`, `evidence/uni-event/index.html` | The three dashboards, each with its own style and script |
