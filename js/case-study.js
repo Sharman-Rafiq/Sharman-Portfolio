@@ -1,7 +1,6 @@
 // Builds one case study from data.js, using the id in the address (case-study.html?id=...).
 const id = new URLSearchParams(location.search).get("id");
 const all = window.SITE.projects.filter((p) => p.study), project = all.find((p) => p.id === id), main = $("#main");
-markSection("projects");
 
 if (!project) {
   document.title = "Case study not found | " + window.PROFILE.name;
@@ -32,7 +31,7 @@ if (!project) {
   ].filter(Boolean);
 
   main.innerHTML = `
-    <header class="case-head"><div class="wrap"><p><a href="index.html#projects">All projects</a></p><h1>${esc(project.title)}</h1><p class="lead">${esc(project.result)}</p>
+    <header class="case-head"><div class="wrap"><p><a href="projects.html">All projects</a></p><h1>${esc(project.title)}</h1><p class="lead">${esc(project.result)}</p>
       <p class="meta"><span class="status done">${esc(project.status)}</span> ${esc(project.tools.join(", "))}</p></div></header>
     <div class="wrap case-body">
       <nav class="contents" aria-label="On this page"><h2>On this page</h2><ul>${parts.map(([pid, t]) => `<li><a href="#${pid}">${t}</a></li>`).join("")}</ul></nav>

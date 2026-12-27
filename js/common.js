@@ -7,8 +7,15 @@ const esc = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").
 const list = (items) => `<ul>${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
 const outLink = (label, url) => `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}<span class="sr-only"> (opens in a new tab)</span></a>`;
 
-const SECTIONS = [["home", "Home"], ["about", "About"], ["career", "Career"], ["experience", "Experience"], ["skills", "Skills"], ["education", "Education"],
-  ["projects", "Projects"], ["roadmap", "Roadmap"], ["resume", "Resume"], ["journal", "Journal"], ["contact", "Contact"]];
+// The menu, in order. The name of each page is also its file name.
+const PAGES = [["index", "Home"], ["about", "About"], ["experience", "Experience"], ["skills", "Skills"], ["projects", "Projects"],
+  ["career", "Career"], ["resume", "Resume"], ["journal", "Journal"], ["contact", "Contact"]];
+const fileName = location.pathname.split("/").pop().replace(/\.html$/, "") || "index";
+const currentPage = fileName === "case-study" ? "projects" : fileName;
+
+const P = window.PROFILE;
+const caseUrl = (id) => `case-study.html?id=${encodeURIComponent(id)}`;
+const facts = (rows) => rows.filter((r) => r[1]).map(([t, d]) => `<div><dt>${t}</dt><dd>${esc(d)}</dd></div>`).join("");
 
 // Brand icons: Font Awesome Free (GitHub, LinkedIn, CC BY 4.0) and Simple Icons (Gmail, CC0).
 const ICONS = {
@@ -31,14 +38,12 @@ function profileLinks(iconsOnly) {
 }
 
 function buildHeader() {
-  const onHome = Boolean($("#home"));
-  const base = onHome ? "" : "index.html";
   $("#site-header").innerHTML = `
     <div class="bar">
-      <a class="brand" href="${base}#home" aria-label="SR, ${esc(window.PROFILE.name)}, home"><svg viewBox="0 0 84 64" aria-hidden="true"><rect width="84" height="64" rx="16" fill="#10150E"/><path d="M50 15H27.5a8.5 8.5 0 0 0 0 17H33a8.5 8.5 0 0 1 0 17H15" fill="none" stroke="#C5F244" stroke-width="7" stroke-linecap="round"/><path d="M50 49V15h9.5a8.5 8.5 0 0 1 0 17H50M58 32l10.5 17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="49" r="5.5" fill="#fff"/><circle cx="68.5" cy="49" r="5.5" fill="#C5F244"/></svg></a>
+      <a class="brand" href="index.html" aria-label="SR, ${esc(window.PROFILE.name)}, home"><svg viewBox="0 0 84 64" aria-hidden="true"><rect width="84" height="64" rx="16" fill="#10150E"/><path d="M50 15H27.5a8.5 8.5 0 0 0 0 17H33a8.5 8.5 0 0 1 0 17H15" fill="none" stroke="#C5F244" stroke-width="7" stroke-linecap="round"/><path d="M50 49V15h9.5a8.5 8.5 0 0 1 0 17H50M58 32l10.5 17" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="49" r="5.5" fill="#fff"/><circle cx="68.5" cy="49" r="5.5" fill="#C5F244"/></svg></a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
       <nav id="site-nav" aria-label="Main">
-        <ul>${SECTIONS.map(([id, label]) => `<li><a href="${base}#${id}" data-section="${id}">${label}</a></li>`).join("")}</ul>
+        <ul>${PAGES.map(([id, label]) => `<li><a href="${id}.html" data-page="${id}"${id === currentPage ? ` aria-current="${fileName === id ? "page" : "true"}"` : ""}>${label}</a></li>`).join("")}</ul>
       </nav>
     </div>`;
   const button = $(".menu-button"), nav = $("#site-nav");
@@ -54,18 +59,13 @@ function buildHeader() {
   });
 }
 
-function markSection(id) {
-  $$("#site-nav a").forEach((a) => {
-    if (a.dataset.section === id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
-  });
-}
-
 function buildFooter() {
-  const base = $("#home") ? "" : "index.html", links = profileLinks();
+  const links = profileLinks(), next = PAGES[PAGES.findIndex(([id]) => id === fileName) + 1];
   $("#site-footer").innerHTML = `
+    ${next && fileName !== "case-study" ? `<div class="wrap next-page"><a href="${next[0]}.html">Next: ${next[1]}</a></div>` : ""}
     <div class="wrap foot">
       <p>© 2026 ${esc(window.PROFILE.name)}</p>
-      <ul>${[`<a href="${base}#projects">Projects</a>`, `<a href="assets/docs/Sharman-Rafiq-Resume.pdf">Resume (PDF)</a>`, `<a href="${base}#contact">Contact</a>`, ...links].map((l) => `<li>${l}</li>`).join("")}</ul>
+      <ul>${[`<a href="projects.html">Projects</a>`, `<a href="assets/docs/Sharman-Rafiq-Resume.pdf">Resume (PDF)</a>`, `<a href="contact.html">Contact</a>`, ...links].map((l) => `<li>${l}</li>`).join("")}</ul>
     </div>
     <button class="to-top" type="button" hidden>Back to top</button>`;
   const top = $(".to-top");
@@ -93,3 +93,6 @@ function ownerNote(extra) {
 buildHeader();
 buildFooter();
 ownerNote();
+
+// Scripts fill each page after it opens, so jump to the requested section again.
+addEventListener("load", () => { const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); });
