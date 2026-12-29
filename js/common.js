@@ -96,3 +96,23 @@ ownerNote();
 
 // Scripts fill each page after it opens, so jump to the requested section again.
 addEventListener("load", () => { const target = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); });
+
+/* Motion. Cards and pictures fade in when they scroll into view. Visitors who ask for less motion see everything at once. */
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const MOVING = "#featured-list > *, .about > *, .trio > *, .degree > *, #certificates > *, .job, .skill-group, .project, #videos > *, .path-cards > *, .work > li, .compare, #journey > li, #plan > li, #goal, .resume > *, .entry, main figure";
+
+function reveal(item, order = 0) {
+  item.classList.remove("wait");
+  if (calm.matches) return;
+  item.style.setProperty("--delay", `${Math.min(order, 4) * 80}ms`);
+  item.classList.add("reveal");
+  item.addEventListener("animationend", (e) => { if (e.target === item) item.classList.remove("reveal"); });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (calm.matches || !("IntersectionObserver" in window)) return;
+  const watcher = new IntersectionObserver((seen) => {
+    seen.filter((x) => x.isIntersecting || x.boundingClientRect.top < 0).forEach((x, i) => { watcher.unobserve(x.target); reveal(x.target, i); });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  $$(MOVING).forEach((item) => { item.classList.add("wait"); watcher.observe(item); });
+});

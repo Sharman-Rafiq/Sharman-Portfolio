@@ -23,7 +23,7 @@ function showProjects(tag) {
   if (reset) reset.addEventListener("click", () => { showProjects("all"); $('#filters [data-tag="all"]').focus(); });
 }
 $("#filters").innerHTML = filters.map(([tag, label]) => `<button type="button" data-tag="${tag}">${label}</button>`).join("");
-$("#filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showProjects(b.dataset.tag); });
+$("#filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { showProjects(b.dataset.tag); $$(".project").forEach(reveal); } });
 showProjects("all");
 
 /* Project videos */
