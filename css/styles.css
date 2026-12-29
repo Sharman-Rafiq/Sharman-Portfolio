@@ -397,3 +397,33 @@ input[type="range"] { padding: 0; border: 0; accent-color: var(--green); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .project .shot img { transition: none; } .brand:hover path { animation: none; } }
 @media print { #site-header, .to-top, .owner-note { display: none; } }
+
+/* 12. Motion. Everything here is off for visitors who ask for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  #site-header { view-transition-name: site-header; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+  .wait { opacity: 0; }
+  .reveal { animation: rise .55s cubic-bezier(.2, .7, .3, 1) var(--delay, 0s) backwards; }
+  .hello > * { animation: rise .6s cubic-bezier(.2, .7, .3, 1) backwards; }
+  .hello > :nth-child(2) { animation-delay: .1s; }
+  .hello > :nth-child(3) { animation-delay: .18s; }
+  .hello > :nth-child(4) { animation-delay: .26s; }
+  .hello > :nth-child(5) { animation-delay: .34s; }
+  .portrait::before { animation: grow .7s cubic-bezier(.2, .8, .3, 1.15) backwards; }
+  .portrait img { animation: rise .7s cubic-bezier(.2, .7, .3, 1) .15s backwards; }
+  .reveal .year .on { animation: pop .4s ease-out .35s backwards; }
+  .entry[open] > :not(summary) { animation: rise .3s ease-out; }
+
+  a, .button, #filters button, .socials .social { transition: background-color .2s, border-color .2s, color .2s, translate .2s; }
+  .button:hover, .socials .social:hover { translate: 0 -2px; }
+  .skill-group, .project, .job, .trio > *, .path-cards > *, #plan > li { transition: translate .25s, box-shadow .25s; }
+  .skill-group:hover, .project:hover, .job:hover, .trio > :hover, .path-cards > :hover, #plan > li:hover { translate: 0 -4px; box-shadow: 0 12px 28px rgb(16 21 14 / .12); }
+  .feature img { transition: translate .25s, box-shadow .25s; }
+  .feature:hover img { translate: 0 -4px; box-shadow: 0 12px 28px rgb(16 21 14 / .16); }
+}
+@media print { .wait { opacity: 1; } }
+@keyframes rise { from { opacity: 0; translate: 0 26px; } }
+@keyframes grow { from { opacity: 0; scale: .6; } }
+@keyframes pop { from { opacity: 0; scale: 1 .2; } }
