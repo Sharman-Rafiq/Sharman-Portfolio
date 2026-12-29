@@ -12,7 +12,7 @@ My personal portfolio website for the career I am preparing for: data scientist.
 | Built with | HTML, CSS and JavaScript, without a framework |
 | Hosted on | GitHub Pages |
 
-![Dashboard of the Seattle Airbnb project](assets/img/airbnb-dashboard.webp)
+
 
 ## Pages
 
